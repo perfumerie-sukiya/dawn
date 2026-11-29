@@ -6,8 +6,16 @@
     return value === true || value === 'true';
   }
 
+  function isLineLinked() {
+    try {
+      return localStorage.getItem('isLineLogin') === 'true';
+    } catch (e) {
+      return false;
+    }
+  }
+
   function maskHit(hit) {
-    if (!isLineLoginRequired(hit) || localStorage.getItem('isLineLogin') === 'true') return hit;
+    if (!isLineLoginRequired(hit) || isLineLinked()) return hit;
     return Object.assign({}, hit, {
       image: SECRET_IMAGE,
       product_image: SECRET_IMAGE,

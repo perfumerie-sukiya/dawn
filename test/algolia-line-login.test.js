@@ -27,6 +27,14 @@ test('keeps images for LINE-linked users', () => {
   expect(maskHit(original)).toBe(original);
 });
 
+test('masks LINE-only products when storage is unavailable', () => {
+  const getItem = jest.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+    throw new Error('blocked');
+  });
+  expect(maskHit(hit('true')).image).toBe(SECRET_IMAGE);
+  getItem.mockRestore();
+});
+
 test('registers Algolia app hooks for autocomplete and search results', () => {
   const registerHook = jest.fn();
   window.algoliaShopify = { hooks: { registerHook } };
