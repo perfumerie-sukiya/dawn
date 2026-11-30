@@ -658,7 +658,7 @@
         }
       },
       transformItems: function (items) {
-        return items.map(item => ({
+        return items.map(window.algoliaLineLogin.maskHit).map(item => ({
           ...item,
           _distinct: instant.distinct,
           can_order:

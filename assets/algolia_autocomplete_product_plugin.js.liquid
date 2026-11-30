@@ -45,7 +45,7 @@
                 setContext({
                   nbProducts: results[0].nbHits,
                 });
-                return hits;
+                return hits.map((queryHits) => queryHits.map(window.algoliaLineLogin.maskHit));
               },
             });
           },
