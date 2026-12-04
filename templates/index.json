@@ -264,16 +264,6 @@
     "be2a5f83-c59d-417a-90ef-5a1c222ec0a8": {
       "type": "multicolumn",
       "blocks": {
-        "column_CdCcJA": {
-          "type": "column",
-          "settings": {
-            "image": "shopify://shop_images/CD20261201.jpg",
-            "title": "",
-            "text": "",
-            "link_label": "",
-            "link": "https://online.sukiya.biz/pages/decorte-original-pouch-2026-12-1"
-          }
-        },
         "column_p9K9UX": {
           "type": "column",
           "settings": {
@@ -296,7 +286,6 @@
         }
       },
       "block_order": [
-        "column_CdCcJA",
         "column_p9K9UX",
         "column_yEgYRk"
       ],
