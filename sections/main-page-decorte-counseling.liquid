@@ -95,6 +95,28 @@
     color: #fff;
   }
 
+  .decorte-counseling__button--disabled {
+    font-family: inherit;
+    border-color: #ccc;
+    background-color: #e5e5e5;
+    color: #888;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  .decorte-counseling__button--disabled:hover {
+    background-color: #e5e5e5;
+    color: #888;
+  }
+
+  .decorte-counseling__maintenance-note {
+    text-align: center;
+    font-size: 14px;
+    color: #c00;
+    margin: -10px 0 30px;
+    line-height: 1.8;
+  }
+
   .decorte-counseling__footer-note {
     font-size: 12px;
     color: #666;
@@ -123,6 +145,10 @@
 
     .decorte-counseling__button {
       padding: 12px 30px;
+      font-size: 13px;
+    }
+
+    .decorte-counseling__maintenance-note {
       font-size: 13px;
     }
 
@@ -186,13 +212,17 @@
     </div>
 
     <div class="decorte-counseling__button-wrap">
-      <a href="https://counseling.decorte.com/customer/top?inflow_source_info_id=7880dcb4-278a-4d22-96b5-68746d5021e5"
-         class="decorte-counseling__button"
-         target="_blank"
-         rel="noopener noreferrer">
+      <button type="button"
+         class="decorte-counseling__button decorte-counseling__button--disabled"
+         disabled>
         専用サイトはこちらから<br>（外部サイト）
-      </a>
+      </button>
     </div>
+
+    <p class="decorte-counseling__maintenance-note">
+      ※ビデオカウンセリング・チャットカウンセリングについては、<br>
+      ただいまシステムメンテナンス中のため、サービスを休止させていただいております。
+    </p>
   </div>
 
   <hr class="decorte-counseling__divider">
