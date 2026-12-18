@@ -273,11 +273,6 @@
         "type": "shopify://apps/minmaxify-order-limits/blocks/app-embed-block/3acfba32-89f3-4377-ae20-cbb9abc48475",
         "disabled": false,
         "settings": {}
-      },
-      "9084553730241698359": {
-        "type": "shopify://apps/anygift/blocks/app-embed/3155ad86-5ab9-4640-9764-ae5500262016",
-        "disabled": false,
-        "settings": {}
       }
     },
     "color_schemes": {

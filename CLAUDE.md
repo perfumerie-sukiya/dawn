@@ -48,7 +48,6 @@ Extensive integration with Zeno page builder:
 - **Entry Point**: `src/index.js` imports CSS and initializes Swiper components
 - **Component Pattern**: Individual JS files in `assets/` for specific functionality
 - **Swiper Integration**: Configured with Navigation, Pagination, EffectFade, and Autoplay modules
-- **Special Handling**: Cart page DOM manipulation for third-party anygift integration
 
 ### Styling Architecture
 - **Main Styles**: `src/sass/app.scss` imports component styles
@@ -70,5 +69,5 @@ Extensive integration with Zeno page builder:
 ### Development Notes
 - Theme follows Shopify's Dawn principles: HTML-first, progressive enhancement
 - Extensive Japanese localization support
-- Integration with external services (LINE, anygift, brand-specific APIs)
+- Integration with external services (LINE, brand-specific APIs)
 - Performance-focused with deferred script loading
