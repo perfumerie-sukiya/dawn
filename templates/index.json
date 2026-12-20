@@ -264,6 +264,16 @@
     "be2a5f83-c59d-417a-90ef-5a1c222ec0a8": {
       "type": "multicolumn",
       "blocks": {
+        "column_WVYjti": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/JS20270108.jpg",
+            "title": "",
+            "text": "",
+            "link_label": "",
+            "link": "https://online.sukiya.biz/pages/jill-stuart-mini-mirror-with-case-2027-1-8"
+          }
+        },
         "column_h9NqjD": {
           "type": "column",
           "settings": {
@@ -286,6 +296,7 @@
         }
       },
       "block_order": [
+        "column_WVYjti",
         "column_h9NqjD",
         "column_yEgYRk"
       ],
