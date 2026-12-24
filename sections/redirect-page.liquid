@@ -1,10 +1,6 @@
-{%- if customer == null -%}
+{%- if customer == null and request.design_mode == false -%}
   <script>
-    const currentUrl = window.location.href;
-    const loginUrl = window.location.origin + "/account/login?return_url=" + encodeURIComponent(currentUrl);
-    if (!(window.frameElement && window.frameElement.id && window.frameElement.id === 'theme-editor-iframe')) {
-      window.location.href = loginUrl;
-    }
+    window.location.replace({{ routes.storefront_login_url | json }});
   </script>
 {%- endif -%}
 
