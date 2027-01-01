@@ -16,10 +16,17 @@
         {% else %}
           role="link" aria-disabled="true"
             {% endif %}>
+          {% if block.settings.use_ginza_lip and block.settings.image == blank %}
+            <picture>
+              <source srcset="{{ 'the-ginza-top-sp.jpg' | asset_url }}" media="(max-width: 768px)" width="828" height="1242">
+              <img src="{{ 'the-ginza-top-pc.jpg' | asset_url }}" alt="ザ・ギンザ リップオイルセラム" width="890" height="550">
+            </picture>
+          {% else %}
           <picture>
             <source srcset="{{ block.settings.image_sp | image_url: width: 828 }}" media="(max-width: 768px)">
             <img src="{{ block.settings.image | image_url: width: 1618 }}" alt="" width="1618" height="1618" class="" {% if forloop.index > 1 %}loading="lazy"{% endif %}>
           </picture>
+          {% endif %}
         </a>
       </swiper-slide>
     {% endfor %}
@@ -59,6 +66,12 @@
           "type": "image_picker",
           "id": "image_sp",
           "label": "SP画像"
+        },
+        {
+          "type": "checkbox",
+          "id": "use_ginza_lip",
+          "label": "PC画像未選択時にザ・ギンザ リップオイルセラムのPC・SP画像を使用",
+          "default": false
         },
         {
           "type": "url",

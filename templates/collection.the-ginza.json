@@ -12,6 +12,38 @@
     "main": {
       "type": "main-collection-the-ginza",
       "blocks": {
+        "slide_lip": {
+          "type": "slide",
+          "settings": {
+            "visual": "lip",
+            "title": "リップオイルセラム",
+            "link": "/products/the-ginza-lip-oil-serum-2027-1-1"
+          }
+        },
+        "slide_gel": {
+          "type": "slide",
+          "settings": {
+            "visual": "gel",
+            "title": "ハイブリッドジェルオイル n",
+            "link": "/products/the-ginza-hybrid-gel-oil-n-2026-11-14"
+          }
+        },
+        "slide_core": {
+          "type": "slide",
+          "settings": {
+            "visual": "core",
+            "title": "コアエッセンスケア",
+            "link": "/pages/the-ginza-story#core-essence-care"
+          }
+        },
+        "slide_fragrance": {
+          "type": "slide",
+          "settings": {
+            "visual": "fragrance",
+            "title": "フレグランス",
+            "link": "/collections/the-ginza/フレグランス?view=the-ginza-products"
+          }
+        },
         "skincare": {
           "type": "category",
           "settings": {
@@ -52,7 +84,7 @@
           "settings": {
             "enabled": true,
             "title": "はじめての方へ",
-            "copy": "",
+            "copy": "コアエッセンスケアをお気軽にお試しいただけるスモールサイズ。",
             "link": "/collections/the-ginza-for-first-time-visitors",
             "asset": "the-ginza-close-up-trial.jpg"
           }
@@ -62,9 +94,10 @@
           "settings": {
             "enabled": true,
             "title": "コアエッセンスケア",
-            "copy": "",
+            "copy": "肌をうるおいで満たし、良循環*に導き、ハリを与え、エンパワリング グロウスキンを叶える基本の3品。",
             "link": "/pages/the-ginza-story#core-essence-care",
-            "asset": "the-ginza-close-up-core.jpg"
+            "asset": "the-ginza-close-up-core.jpg",
+            "note": "＊マッサージ効果による"
           }
         },
         "close_special": {
@@ -72,7 +105,7 @@
           "settings": {
             "enabled": true,
             "title": "スペシャルケア",
-            "copy": "",
+            "copy": "乾燥をはじめとする肌悩み、その時々の肌の状態へ対応する特別なケア。",
             "link": "/collections/the-ginza-special-care",
             "asset": "the-ginza-close-up-special.jpg"
           }
@@ -82,13 +115,17 @@
           "settings": {
             "enabled": true,
             "title": "フレグランス",
-            "copy": "",
+            "copy": "まるで肌そのものからリンデンが香り立つかのように演出する。",
             "link": "/collections/the-ginza/フレグランス?view=the-ginza-products",
             "asset": "the-ginza-close-up-linden.jpg"
           }
         }
       },
       "block_order": [
+        "slide_lip",
+        "slide_gel",
+        "slide_core",
+        "slide_fragrance",
         "skincare",
         "protection",
         "body",
@@ -101,13 +138,6 @@
       ],
       "settings": {
         "show_hero": true,
-        "hero_eyebrow": "THE GINZA HOLIDAY COLLECTION 2026",
-        "hero_title": "ホリデーコレクション",
-        "hero_caption": "数量限定",
-        "hero_desktop_asset": "the-ginza-holiday-landscape.jpg",
-        "hero_mobile_asset": "the-ginza-holiday-square.jpg",
-        "hero_alt": "THE GINZA",
-        "hero_link": "/collections/the-ginza-holiday-collection?view=the-ginza-feature",
         "about_link": "https://online.sukiya.biz/pages/the-ginza-story",
         "introduction": "<p>タイムレスで本質的な美しさを追求するプレステージスキンケアブランド。<br/>肌は、身にまとう最高のオートクチュール。</p>",
         "best_seller_collection": "the-ginza-best-seller",

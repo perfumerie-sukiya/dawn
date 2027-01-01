@@ -120,13 +120,27 @@ describe('THE GINZA brand pages', () => {
     expect(doc.querySelectorAll('form[action*="cart"], .badge, .rating')).toHaveLength(0);
   });
 
-  it('shows the holiday KV, approved copy and four close-up blocks', async () => {
+  it('shows the four linked slides, launch announcement and close-up details', async () => {
     const doc = mount((await renderCollection()).html);
-    expect(doc.querySelector('.the-ginza__hero img').getAttribute('src')).toBe('/assets/the-ginza-holiday-landscape.jpg');
-    expect(doc.querySelector('.the-ginza__hero-title').textContent).toBe('ホリデーコレクション');
-    expect(doc.querySelector('.the-ginza__hero-caption').textContent).toBe('数量限定');
-    expect(doc.querySelector('.the-ginza__hero-media a').getAttribute('href')).toBe('/collections/the-ginza-holiday-collection?view=the-ginza-feature');
-    expect(doc.querySelector('.the-ginza__hero source').getAttribute('srcset')).toBe('/assets/the-ginza-holiday-square.jpg');
+    const slides = [...doc.querySelectorAll('.the-ginza__hero[autoplay="true"][effect="fade"] swiper-slide')];
+    const lip = '/products/the-ginza-lip-oil-serum-2027-1-1';
+    expect(slides.map((slide) => slide.querySelector('a').getAttribute('href'))).toEqual([
+      lip,
+      '/products/the-ginza-hybrid-gel-oil-n-2026-11-14',
+      '/pages/the-ginza-story#core-essence-care',
+      '/collections/the-ginza/フレグランス?view=the-ginza-products',
+    ]);
+    slides.forEach((slide, index) => {
+      const base = '/assets/the-ginza-slide-' + ['lip', 'gel', 'core', 'fragrance'][index];
+      expect(slide.querySelector('img').getAttribute('src')).toBe(base + '-pc.jpg');
+      expect(slide.querySelector('source').getAttribute('srcset')).toBe(base + '-sp.jpg');
+    });
+    const launch = doc.querySelector('.the-ginza__hero + .the-ginza__launch');
+    expect(launch.getAttribute('href')).toBe(lip);
+    expect(launch.textContent).toContain('8,800円（税込）');
+    expect(doc.querySelectorAll('.the-ginza__close-up p')).toHaveLength(4);
+    expect(doc.querySelectorAll('.the-ginza__close-up .the-ginza__button')).toHaveLength(4);
+    expect(doc.querySelector('.the-ginza__close-up li:nth-child(2) small').textContent).toBe('＊マッサージ効果による');
     expect(doc.querySelector('.the-ginza__introduction').textContent).toContain('タイムレスで本質的な美しさ');
     expect(doc.querySelector('.the-ginza__about .rte').textContent).toContain('1975年に銀座でファッションブティック');
     expect(sectionFromTemplate('collection.the-ginza.json').settings.new_arrival_collection).toBe('the-ginza-new-arrivals');
@@ -135,7 +149,7 @@ describe('THE GINZA brand pages', () => {
     expect(doc.querySelectorAll('.the-ginza__close-up > li')).toHaveLength(4);
     expect(doc.querySelectorAll('.the-ginza__close-up > li')[2].querySelector('img').getAttribute('src')).toContain('close-up-special');
     const links = [...doc.querySelectorAll('.the-ginza__close-up > li')].map((item) => item.querySelector('a')?.getAttribute('href'));
-expect(links).toEqual(['/collections/the-ginza-for-first-time-visitors', '/pages/the-ginza-story#core-essence-care', '/collections/the-ginza-special-care', '/collections/the-ginza/フレグランス?view=the-ginza-products']);
+    expect(links).toEqual(['/collections/the-ginza-for-first-time-visitors', '/pages/the-ginza-story#core-essence-care', '/collections/the-ginza-special-care', '/collections/the-ginza/フレグランス?view=the-ginza-products']);
     expect([...doc.querySelectorAll('.the-ginza__close-up h3')].map((heading) => heading.textContent)).toEqual(['はじめての方へ', 'コアエッセンスケア', 'スペシャルケア', 'フレグランス']);
     expect(doc.querySelector('a[href=""], a[href="#"]')).toBeNull();
     const menu = doc.querySelector('.the-ginza__mobile-menu');
@@ -144,24 +158,22 @@ expect(links).toEqual(['/collections/the-ginza-for-first-time-visitors', '/pages
     expect(menu.querySelectorAll('.the-ginza__navigation a')).toHaveLength(6);
   });
 
-  it('renders approved desktop and mobile KV choices at the actual source dimensions', async () => {
-    const doc = mount(
-      (
-        await renderCollection({
-          settings: {
-            show_hero: true,
-            hero_desktop_asset: 'the-ginza-holiday-square.jpg',
-            hero_mobile_asset: 'the-ginza-holiday-portrait.jpg',
-          },
-        })
-      ).html,
-    );
-    const hero = doc.querySelector('.the-ginza__hero');
-    expect(hero.querySelector('source').getAttribute('srcset')).toBe('/assets/the-ginza-holiday-portrait.jpg');
-    expect(hero.querySelector('img').getAttribute('width')).toBe('1040');
-    expect(hero.querySelector('img').getAttribute('height')).toBe('1040');
-    expect(hero.querySelector('img').getAttribute('loading')).toBe('eager');
-    expect(hero.querySelector('a').getAttribute('href')).toBe('/collections/the-ginza-holiday-collection?view=the-ginza-feature');
+  it('hides both the carousel and launch when disabled', async () => {
+    const doc = mount((await renderCollection({ settings: { show_hero: false } })).html);
+    expect(doc.querySelector('.the-ginza__hero, .the-ginza__launch')).toBeNull();
+  });
+
+  it('uses the lip serum images and product link on the homepage alongside regular slides', async () => {
+    const template = fs.readFileSync(path.join(__dirname, '../templates/index.json'), 'utf8');
+    const slider = Object.values(JSON.parse(template.slice(template.indexOf('{'))).sections)
+      .find((section) => section.type === 'top-slider');
+    const blocks = slider.block_order.map((id) => slider.blocks[id]);
+    const source = fs.readFileSync(path.join(__dirname, '../sections/top-slider.liquid'), 'utf8').split('{% schema %}')[0];
+    const doc = mount(await createRenderer().parseAndRender(source, { section: { blocks } }));
+    const link = doc.querySelector('a[href="/products/the-ginza-lip-oil-serum-2027-1-1"]');
+    expect(link.querySelector('img').getAttribute('src')).toBe('/assets/the-ginza-top-pc.jpg');
+    expect(link.querySelector('source').getAttribute('srcset')).toBe('/assets/the-ginza-top-sp.jpg');
+    expect(doc.querySelectorAll('swiper-slide')).toHaveLength(blocks.length);
   });
 
   it('escapes product titles without changing the supplied wording', async () => {

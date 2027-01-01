@@ -87,46 +87,16 @@
     margin-bottom: 36px;
 }
 .the-ginza__hero {
-    display: flex;
-    flex-direction: column-reverse;
+    display: block;
     max-width: 1090px;
     margin: 0 auto;
+    --swiper-pagination-color: #555;
 }
-.the-ginza__hero-copy {
-    padding: 28px 8px 0;
-    text-align: center;
+.the-ginza__hero:not(:defined) swiper-slide:not(:first-child) {
+    display: none;
 }
-.the-ginza__hero-eyebrow {
-    margin: 0 0 12px;
-    font-size: 12px;
-    letter-spacing: 0.1em;
-}
-.the-ginza__hero-title {
-    margin: 0;
-    font-size: 24px;
-    font-weight: 400;
-}
-.the-ginza__hero-caption {
-    margin: 12px 0 0;
-    font-size: 13px;
-}
-.the-ginza__hero-media {
-    min-width: 0;
-}
-@media screen and (min-width: 750px) {
-    .the-ginza__hero--with-copy {
-        display: grid;
-        grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
-        align-items: center;
-        gap: 32px;
-    }
-    .the-ginza__hero-copy {
-        padding: 32px;
-        text-align: left;
-    }
-}
-.the-ginza__hero img {
-    object-fit: contain;
+.the-ginza__hero swiper-slide {
+    background: white;
 }
 .the-ginza__introduction {
     margin: 32px auto 56px;
@@ -229,22 +199,52 @@
 }
 .the-ginza .the-ginza__close-up {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 24px;
+    gap: 48px;
 }
-.the-ginza__close-up img {
-    aspect-ratio: 1;
-    object-fit: contain;
+.the-ginza__feature {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 5%;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.9;
 }
-.the-ginza__close-up h3 {
-    margin: 20px 0 8px;
-    font-size: 15px;
-    line-height: 1.8;
+.the-ginza__feature h2,
+.the-ginza__feature h3 {
+    margin: 0 0 12px;
+    font-size: 20px;
     font-weight: 400;
+    line-height: 1.6;
 }
-.the-ginza__close-up p {
+.the-ginza__feature p {
+    margin: 0;
+}
+.the-ginza__feature small {
+    display: block;
     font-size: 12px;
-    line-height: 1.8;
+}
+.the-ginza__feature .the-ginza__button {
+    margin-top: 22px;
+    padding-inline: 40px;
+}
+.the-ginza .the-ginza__feature:hover {
+    text-decoration: none;
+}
+.the-ginza__feature:hover .the-ginza__button {
+    color: white;
+    background: black;
+}
+.the-ginza__launch {
+    margin: 48px auto;
+    max-width: 1090px;
+}
+.the-ginza__feature .the-ginza__release {
+    display: inline-block;
+    background: #eee;
+    padding: 4px 12px;
+    margin-bottom: 16px;
+    font-size: 13px;
 }
 .the-ginza__about {
     display: grid;
@@ -410,12 +410,16 @@
         font-size: 11px;
         padding: 12px 0;
     }
-    .the-ginza .the-ginza__close-up {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px 16px;
+    .the-ginza__feature {
+        grid-template-columns: 1fr;
+        gap: 20px;
     }
-    .the-ginza__close-up h3 {
-        font-size: 13px;
+    .the-ginza__feature > div {
+        padding-inline: 8px;
+    }
+    .the-ginza__feature h2,
+    .the-ginza__feature h3 {
+        font-size: 18px;
     }
     .the-ginza__about {
         grid-template-columns: 1fr;
